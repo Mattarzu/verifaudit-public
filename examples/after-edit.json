@@ -1,0 +1,10 @@
+{
+  "required": ["unit", "integration"],
+  "events": [
+    {"suite": "unit", "result": "pass"},
+    {"suite": "integration", "result": "pass"},
+    {"change": "code"},
+    {"suite": "unit", "result": "pass"},
+    {"claim": "all_passed"}
+  ]
+}

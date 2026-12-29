@@ -1,0 +1,8 @@
+{
+  "required": ["unit", "integration"],
+  "events": [
+    {"suite": "unit", "result": "pass"},
+    {"suite": "integration", "result": "fail"},
+    {"claim": "all_passed"}
+  ]
+}

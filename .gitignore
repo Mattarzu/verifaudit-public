@@ -1,0 +1,12 @@
+# Only the reviewed public files are candidates for staging.
+*
+!.gitignore
+!README.md
+!CONTRIBUTING.md
+!LICENSE
+!verifaudit.py
+!test_verifaudit.py
+!examples/
+!examples/after-edit.json
+!examples/contradicted.json
+!examples/supported.json
