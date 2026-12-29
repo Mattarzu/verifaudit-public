@@ -10,3 +10,10 @@
 !examples/after-edit.json
 !examples/contradicted.json
 !examples/supported.json
+!examples/unittest_demo.py
+!test_evidence.py
+!docs/
+!docs/index.html
+!docs/.nojekyll
+!demo_parity.cjs
+!CHANGELOG.md

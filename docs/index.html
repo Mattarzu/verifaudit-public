@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>VerifAudit · Test evidence playground</title>
+<style>
+:root{color-scheme:dark;--ink:#eef4fc;--dim:#a6b6ca;--line:#2e3c50;--mint:#68edc2;--paper:#111d2c;--gold:#ffd384;--red:#ff9b9b;--blue:#b3beff}
+*{box-sizing:border-box}
+body{margin:0;background:#0a121e;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:22px clamp(16px,4vw,48px) 40px}
+nav,.group,.row,footer,.suite,li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,footer,.row,.suite{justify-content:space-between}
+nav{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:740;letter-spacing:-.7px}
+svg{width:29px;height:29px}
+h1{font-size:clamp(32px,5vw,55px);letter-spacing:-.048em;line-height:1.08;margin:10px 0 12px;max-width:900px}
+h2{font-size:19px;letter-spacing:-.03em;margin:0}
+p{margin:0;color:var(--dim);max-width:70ch}
+header{padding:34px 0 26px}
+.eyebrow,code,pre,.tag,.index{font:13px/1.5 ui-monospace,monospace}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:bold}
+button,a{color:var(--ink);font:600 14px/1.3 system-ui,sans-serif}
+a{text-underline-offset:4px}
+button{cursor:pointer;background:#1d2c40;border:1px solid #41536b;border-radius:9px;padding:11px 14px;min-height:42px}
+button:hover{border-color:var(--mint);background:#253b4b}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#lang,#reset,#undo{background:transparent;min-height:34px;padding:7px 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:16px}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);min-width:0}
+ol{list-style:none;padding:0;margin:15px 0;max-height:275px;overflow:auto}
+li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.index{color:var(--dim);width:25px}
+.tag{color:var(--dim);margin-left:auto}
+[data-state="pass"],[data-state="supported"]{color:var(--mint)}
+[data-state="fail"],[data-state="contradicted"]{color:var(--red)}
+[data-state="stale"],[data-state="incomplete"],[data-state="insufficient"]{color:var(--gold)}
+[data-state="edit"]{color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.primary,.primary:hover{color:#082a24;background:var(--mint);border-color:var(--mint)}
+#verdict{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.14;margin:13px 0}
+.suite{padding:13px 0;border-bottom:1px solid var(--line)}
+.suite code{color:var(--dim)}
+#suites{margin:16px 0}
+small,footer{color:var(--dim);font-size:13px}
+details{margin-top:16px;padding-top:15px;padding-bottom:15px}
+summary{cursor:pointer;font-weight:600}
+pre{background:#0a121e;padding:12px;overflow:auto;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:23px 0 20px}.controls button{padding:10px 5px}.brand{font-size:18px}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<div class="group brand"><svg viewBox="0 0 32 32" fill="none" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 6L14 27L30 3" stroke="#68edc2"/><path d="M11 6L15 13L21 4" stroke="#b3beff"/></svg>VerifAudit</div>
+<div class="group"><button id="lang" lang="es">Español</button><a href="https://github.com/Mattarzu/verifaudit-public">GitHub ↗</a></div>
+</nav>
+<header>
+<div class="eyebrow" id="label"></div>
+<h1 id="headline"></h1>
+<p id="intro"></p>
+</header>
+<noscript>Enable JavaScript to try the sample. También podés ejecutar los ejemplos en Python desde el repositorio.</noscript>
+<div class="grid">
+<section>
+<div class="row"><h2 id="history"></h2><div class="group"><button id="undo"></button><button id="reset"></button></div></div>
+<ol id="steps"></ol>
+<small id="prompt"></small>
+<div class="controls">
+<button id="integration" class="primary"></button><button id="failure"></button>
+<button id="edit"></button><button id="unit"></button>
+</div>
+</section>
+<section aria-live="polite" aria-atomic="true">
+<div class="row"><h2 id="assessment"></h2><code id="exit"></code></div>
+<h2 id="verdict"></h2>
+<p id="reason"></p>
+<div id="suites"></div>
+<small id="next"></small>
+</section>
+</div>
+<details>
+<summary id="inspect"></summary>
+<div class="grid"><div><h3 id="input"></h3><pre id="record"></pre></div><div><h3 id="output"></h3><pre id="report"></pre></div></div>
+<p id="replay"></p><pre>python3 verifaudit.py --explain &lt; evidence.json</pre>
+</details>
+<footer><span id="notice"></span><a href="https://github.com/Mattarzu/verifaudit-public/blob/main/LICENSE">MIT ↗</a></footer>
+</main>
+<script>
+"use strict";
+const words = {
+  en: {
+    label:"Interactive example", headline:"Did all tests pass after the edit?",
+    intro:"Both suites passed. Someone edited the code and reran only the unit tests. Choose the next event and see whether the claim holds.",
+    history:"Test history", undo:"Undo", reset:"Reset", prompt:"Add a sample event",
+    integration:"Integration passes", failure:"Integration fails", edit:"Edit code", unit:"Unit tests pass",
+    assessment:"Claim review", inspect:"Inspect the JSON and reproduce the result",
+    input:"Input", output:"Expected output", replay:"Save the input as evidence.json in the project folder, then run this command.",
+    notice:"Fictional events only. This page runs no tests and sends no data.",
+    insufficient:"Evidence missing", contradicted:"Claim contradicted", supported:"Claim supported",
+    pass:"Passed", fail:"Failed", stale:"Outdated", missing:"Missing", incomplete:"Incomplete",
+    reasons:{
+      insufficient:"At least one suite lacks a conclusive result for the current code.",
+      contradicted:"A required suite failed on the current code. Check the failure before claiming success.",
+      supported:"Each required suite has a passing result for the current code."
+    },
+    latest:"Last edit", pending:"Still needs a pass", done:"All required results are current.", limit:"Event limit reached. Undo or reset to continue."
+  },
+  es: {
+    label:"Ejemplo interactivo", headline:"¿Pasaron todas las pruebas después del cambio?",
+    intro:"Las dos pruebas pasaron. Alguien editó el código y repitió solo las unitarias. Elegí qué pasa después y fijate si la afirmación se sostiene.",
+    history:"Historial", undo:"Deshacer", reset:"Restablecer", prompt:"Agregá un evento ficticio",
+    integration:"Integración pasa", failure:"Integración falla", edit:"Editar código", unit:"Unitarias pasan",
+    assessment:"Evaluación", inspect:"Ver el JSON y reproducir el resultado",
+    input:"Entrada", output:"Salida esperada", replay:"Guardá la entrada como evidence.json en la carpeta del proyecto y ejecutá este comando.",
+    notice:"Eventos ficticios. Esta página no ejecuta pruebas ni envía datos.",
+    insufficient:"Falta evidencia", contradicted:"Hay un fallo", supported:"Afirmación respaldada",
+    pass:"Pasó", fail:"Falló", stale:"Desactualizada", missing:"Sin datos", incomplete:"Incompleta",
+    reasons:{
+      insufficient:"Falta un resultado concluyente para el código actual en al menos un grupo de pruebas.",
+      contradicted:"Falló una prueba obligatoria en el código actual. Revisá el fallo antes de dar todo por aprobado.",
+      supported:"Todas las pruebas obligatorias tienen un resultado favorable para el código actual."
+    },
+    latest:"Última edición", pending:"Falta aprobar", done:"Todos los resultados están vigentes.", limit:"Llegaste al límite. Deshacé un paso o restablecé el ejemplo."
+  }
+};
+const actions = {
+  unit:{suite:"unit", result:"pass"}, integration:{suite:"integration", result:"pass"},
+  failure:{suite:"integration", result:"fail"}, edit:{change:"code"}
+};
+const initial = [actions.unit, actions.integration, actions.edit, actions.unit];
+const required = ["unit", "integration"];
+const byId = id => document.getElementById(id);
+let events = initial.slice();
+let language = navigator.language.startsWith("es") ? "es" : "en";
+
+// This view only handles events created by the four buttons.
+function review(history) {
+  const suites = {unit:"missing", integration:"missing"};
+  const last_run = {unit:null, integration:null};
+  let last_change = null;
+  history.forEach((event, i) => {
+    if (event.change) {
+      last_change = i + 1;
+      for (const name of required) if (last_run[name]) suites[name] = "stale";
+    } else {
+      last_run[event.suite] = i + 1;
+      suites[event.suite] = event.result;
+    }
+  });
+  const needs_run = required.filter(name => suites[name] !== "pass");
+  const verdict = needs_run.some(name => suites[name] === "fail") ? "contradicted"
+    : needs_run.length ? "insufficient" : "supported";
+  return {verdict, suites, evidence:{last_change, last_run, needs_run}};
+}
+
+function part(text, className, state = "") {
+  const el = document.createElement("span");
+  el.className = className;
+  el.dataset.state = state;
+  el.textContent = text;
+  return el;
+}
+function paint() {
+  const t = words[language];
+  document.documentElement.lang = language;
+  byId("lang").textContent = language === "es" ? "English" : "Español";
+  byId("lang").lang = language === "es" ? "en" : "es";
+  for (const id of ["label","headline","intro","history","undo","reset","prompt","assessment",
+                    "inspect","input","output","replay","notice",...Object.keys(actions)]) {
+    byId(id).textContent = t[id];
+  }
+  const full = events.length >= 100;
+  for (const id of Object.keys(actions)) byId(id).disabled = full;
+  if (full) byId("prompt").textContent = t.limit;
+  byId("undo").disabled = !events.length;
+  const steps = byId("steps");
+  steps.replaceChildren();
+  events.forEach((event,i) => {
+    const row = document.createElement("li");
+    row.append(part("#" + (i+1), "index"), part(event.suite || t.edit, "", event.change ? "edit" : ""),
+      part(event.change ? "Δ" : t[event.result], "tag", event.result || "edit"));
+    steps.append(row);
+  });
+  steps.scrollTop = steps.scrollHeight;
+  const result = review(events);
+  const {verdict, suites, evidence} = result;
+  byId("exit").textContent = verdict + " · " + ({supported:0,contradicted:1,insufficient:2})[verdict];
+  byId("verdict").textContent = t[verdict];
+  byId("verdict").dataset.state = verdict;
+  byId("reason").textContent = t.reasons[verdict];
+  byId("suites").replaceChildren();
+  for (const name of required) {
+    const row = document.createElement("div");
+    row.className = "suite";
+    const position = evidence.last_run[name];
+    row.append(part(name,""),part(position ? "#" + position : "–","index"),part(t[suites[name]],"tag",suites[name]));
+    byId("suites").append(row);
+  }
+  const prefix = evidence.last_change ? t.latest + " #" + evidence.last_change + ". " : "";
+  byId("next").textContent = prefix + (evidence.needs_run.length
+    ? t.pending + " · " + evidence.needs_run.join(", ") : t.done);
+  byId("record").textContent = JSON.stringify({required,events:[...events,{claim:"all_passed"}]},null,2);
+  byId("report").textContent = JSON.stringify(result,null,2);
+}
+for (const [id,event] of Object.entries(actions)) {
+  byId(id).onclick = () => { if (events.length < 100) events.push(event); paint(); };
+}
+byId("lang").onclick = () => { language = language === "es" ? "en" : "es"; paint(); };
+byId("undo").onclick = () => { events.pop(); paint(); };
+byId("reset").onclick = () => { events = initial.slice(); paint(); };
+paint();
+</script>
+</body>
+</html>
