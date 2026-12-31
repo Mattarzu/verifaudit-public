@@ -17,3 +17,5 @@
 !docs/.nojekyll
 !demo_parity.cjs
 !CHANGELOG.md
+!/NOTICE
+!/TRADEMARKS.md
