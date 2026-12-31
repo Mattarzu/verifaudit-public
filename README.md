@@ -101,4 +101,10 @@ Abrí la [demo interactiva](https://mattarzu.github.io/verifaudit-public/) y ele
 
 Ejecutá `python3 verifaudit.py --explain < examples/after-edit.json`. El campo `needs_run` indica que falta repetir las pruebas de integración después del último cambio. Para usar tu propio ejemplo, declarás las pruebas requeridas, registrás los resultados en orden y cerrás con la afirmación de que todas pasaron. Solo el código de salida 0 respalda esa afirmación con la evidencia recibida.
 
-[How to contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[How to contribute](CONTRIBUTING.md) · [Apache-2.0 license](LICENSE)
+
+## License
+
+Este proyecto se distribuye bajo la [Apache License 2.0](LICENSE). Los nombres y logotipos no están incluidos en esa licencia; ver [marcas](TRADEMARKS.md).
+
+Las versiones anteriores conservan su licencia previa (MIT). Desde este cambio, el proyecto se publica bajo Apache-2.0. / Earlier versions remain under their previous license (MIT); from this change onward, the project is licensed under Apache-2.0.
